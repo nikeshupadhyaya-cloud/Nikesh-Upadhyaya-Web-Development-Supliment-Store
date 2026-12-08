@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamro Supplement Store | Ramro Pani Sasto Pani</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">HAMRO <span>SUPPLEMENT STORE</span></a>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">Why Us</a>
+      </nav>
+
+      <button class="cart-btn" id="open-cart-btn">
+        🛒 Cart (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <span class="badge">🇳🇵 Nepal's Trusted Fitness Store</span>
+      <h1>HAMRO <span>SUPPLEMENT STORE</span></h1>
+      <p class="slogan">"Ramro Pani, Sasto Pani"</p>
+      <p class="subtitle">Authentic whey protein, creatine, and pre-workouts at affordable prices in Nepal.</p>
+      <a href="#products" class="btn-primary">Shop Now</a>
+    </div>
+  </section>
+
+  <main id="products" class="container products-section">
+    <div class="section-header">
+      <h2>Our Supplements</h2>
+      
+      <div class="controls">
+        <input type="text" id="search-input" placeholder="Search supplements..." />
+        
+        <div class="filter-buttons" id="filter-buttons">
+          <button class="filter-btn active" data-category="All">All</button>
+          <button class="filter-btn" data-category="Protein">Protein</button>
+          <button class="filter-btn" data-category="Pre-Workout">Pre-Workout</button>
+          <button class="filter-btn" data-category="Creatine">Creatine</button>
+          <button class="filter-btn" data-category="Vitamins">Vitamins</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+  </main>
+
+  <section id="about" class="features">
+    <div class="container features-grid">
+      <div class="feature-card">
+        <h3>✅ 100% Authentic</h3>
+        <p>Original imported supplements with sealed verification.</p>
+      </div>
+      <div class="feature-card">
+        <h3>💰 Sasto Price</h3>
+        <p>Best budget-friendly rates for students and gym lovers.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🚚 Fast Delivery</h3>
+        <p>Quick delivery inside Kathmandu Valley &amp; all over Nepal.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Hamro Supplement Store — Ramro Pani, Sasto Pani.</p>
+  </footer>
+
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" id="close-cart-btn">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Total:</span>
+        <span id="cart-total">NPR 0</span>
+      </div>
+      <button class="btn-primary full-width" id="checkout-btn">Order Now</button>
+    </div>
+  </aside>
+
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Complete Your Order</h3>
+        <button class="close-btn" id="close-modal-btn">&times;</button>
+      </div>
+
+      <form id="order-form">
+        <div class="form-group">
+          <label for="customer-name">Full Name</label>
+          <input type="text" id="customer-name" placeholder="e.g. Aarav Shrestha" required />
+        </div>
+
+        <div class="form-group">
+          <label for="customer-phone">Phone Number</label>
+          <input type="tel" id="customer-phone" placeholder="e.g. 98XXXXXXXX" required />
+        </div>
+
+        <div class="form-group">
+          <label for="delivery-address">Delivery Address</label>
+          <textarea id="delivery-address" rows="2" placeholder="City, Tole, Landmark (e.g. Manamaiju, Kathmandu)" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Select Payment Method</label>
+          <div class="payment-options">
+            <label class="payment-card">
+              <input type="radio" name="payment" value="eSewa" checked />
+              <span class="pay-badge esewa">eSewa</span>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="payment" value="Khalti" />
+              <span class="pay-badge khalti">Khalti</span>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="payment" value="IME Pay" />
+              <span class="pay-badge imepay">IME Pay</span>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="payment" value="Mobile Banking" />
+              <span class="pay-badge bank">Mobile Banking</span>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="payment" value="Cash on Delivery" />
+              <span class="pay-badge cod">Cash on Delivery</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-total">
+          <span>Payable Amount:</span>
+          <strong id="modal-total-amount">NPR 0</strong>
+        </div>
+
+        <button type="submit" class="btn-primary full-width">Confirm Order</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
